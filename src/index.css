@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 220 45% 22%;
+    --primary-foreground: 40 30% 96%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 30% 15%;
+
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 40 55% 52%;
+    --accent-foreground: 220 45% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 45% 22%;
+
+    --radius: 0.625rem;
+
+    --gold: 40 55% 52%;
+    --gold-light: 40 45% 70%;
+    --gold-muted: 40 30% 88%;
+    --navy: 220 45% 22%;
+    --navy-light: 220 35% 35%;
+    --navy-muted: 220 20% 50%;
+    --warm-white: 40 20% 98%;
+    --warm-gray: 40 10% 96%;
+
+    --sidebar-background: 220 45% 22%;
+    --sidebar-foreground: 40 30% 96%;
+    --sidebar-primary: 40 55% 52%;
+    --sidebar-primary-foreground: 220 45% 12%;
+    --sidebar-accent: 220 35% 30%;
+    --sidebar-accent-foreground: 40 30% 96%;
+    --sidebar-border: 220 35% 30%;
+    --sidebar-ring: 40 55% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Georgia', 'Times New Roman', 'Garamond', serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: hsl(var(--primary));
+  }
+
+  p, span, a, li, label, input, textarea, button {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 py-20 md:px-12 lg:px-20 lg:py-28;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-6xl;
+  }
+
+  .text-gold {
+    color: hsl(var(--accent));
+  }
+
+  .bg-navy {
+    background-color: hsl(var(--primary));
+  }
+
+  .bg-warm {
+    background-color: hsl(var(--warm-gray));
+  }
+
+  .gradient-cta {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--navy-light)));
+  }
+
+  .card-premium {
+    @apply rounded-xl bg-card shadow-sm border border-border/50 overflow-hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card-premium:hover {
+    box-shadow: 0 8px 30px -8px hsl(var(--primary) / 0.12);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-premium:hover {
+      transform: none;
+    }
+  }
+
+  .card-premium:focus-visible {
+    box-shadow: 0 8px 30px -8px hsl(var(--primary) / 0.12);
+    transform: translateY(-2px);
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+  }
+
+  .img-hover-container {
+    @apply overflow-hidden relative;
+  }
+
+  .img-hover-container img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .img-hover-container:hover img,
+  .img-hover-container:focus-visible img {
+    transform: scale(1.03);
+    filter: brightness(1.03) contrast(1.02);
+  }
+
+  .img-hover-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: hsl(var(--primary) / 0);
+    transition: background 0.3s ease;
+    pointer-events: none;
+  }
+
+  .img-hover-container:hover::after,
+  .img-hover-container:focus-visible::after {
+    background: hsl(var(--primary) / 0.06);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .img-hover-container:hover img,
+    .img-hover-container:focus-visible img {
+      transform: none;
+    }
+  }
+
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[1.5px] origin-bottom-right scale-x-0;
+    background: hsl(var(--accent));
+    transition: transform 0.25s ease;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-bottom-left scale-x-100;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  .header-scrolled {
+    @apply shadow-sm;
+    background: hsl(var(--background) / 0.97);
+    backdrop-filter: blur(8px);
+  }
+}
